@@ -1,0 +1,1525 @@
+<!-- 
+
+///////////////////////////////////////////////
+/////Code được viết bởi Chauhuynh0104/////////
+////http://fb.com/chauhuynh0104//////////////
+/////////////079.567.9350///////////////////
+///Vui lòng tôn trọng bản quyền tác giả////
+/////////Không xoá dòng này //////////////
+/////////////////////////////////////////
+
+!-->
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+   <meta name="viewport" content="width=1200, user-scalable=yes">
+    <title>Giờ thủ thuật</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #e9f0f5;
+            margin: 0;
+            padding: 24px 20px;
+        }
+        .container {
+            max-width: 1500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
+            overflow-x: auto;
+            padding: 20px 16px 28px 16px;
+        }
+        h1 {
+            font-size: 1.7rem;
+            margin: 0 0 6px 0;
+            color: #1e466e;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .toolbar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            border: none;
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            background: #f0f2f5;
+            color: #1f2a3e;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .btn-primary {
+            background: #2c6e9e;
+            color: white;
+            box-shadow: 0 4px 8px rgba(44,110,158,0.2);
+        }
+        .btn-primary:hover {
+            background: #1f547c;
+            transform: translateY(-1px);
+        }
+        .btn-save {
+            background: #1f8a4c;
+            color: white;
+        }
+        .btn-save:hover {
+            background: #166c3d;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+            min-width: 1000px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        th {
+            background-color: #d9e4ed;
+            padding: 12px 6px;
+            font-weight: 700;
+            font-size: 14px;
+            border: 1px solid #bdc4cc;
+            text-align: center;
+        }
+        td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 6px;
+            vertical-align: middle;
+            background-color: #ffffff;
+        }
+        .editable-name {
+            background-color: #fff6df;
+            font-weight: 500;
+            min-width: 100px;
+        }
+        .editable-note {
+            background-color: #fcfcfc;
+            font-size: 13px;
+            min-width: 120px;
+            color: #334155;
+        }
+        .editable-note:focus {
+            background-color: #f0f9ff;
+            outline: 1px solid #0284c7;
+        }
+        .thuy-cham-cell {
+            background-color: #fef3e8;
+            cursor: pointer;
+            transition: 0.1s;
+            text-align: center;
+            font-weight: 500;
+            color: #aa6f20;
+            position: relative;
+        }
+        .thuy-cham-cell:hover {
+            background-color: #ffe0b5;
+            box-shadow: inset 0 0 0 1px #d68b2c;
+        }
+        .empty-value {
+            color: #b9a78b;
+            font-style: italic;
+        }
+        /* Popup modal đẹp */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(3px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0.2s, opacity 0.2s;
+        }
+        .modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .modal-container {
+            background: #ffffff;
+            border-radius: 32px;
+            width: 760px;
+            max-width: 90%;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4);
+            overflow: hidden;
+            animation: fadeInUp 0.2s ease;
+        }
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        .modal-header {
+            background: #2c6e9e;
+            color: white;
+            padding: 18px 24px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-header span {
+            cursor: pointer;
+            font-size: 26px;
+            line-height: 1;
+        }
+        .modal-body {
+            padding: 24px 28px 32px;
+        }
+        .form-group {
+            margin-bottom: 24px;
+        }
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
+            color: #1f3b4c;
+        }
+        select, .time-slot-grid {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 40px;
+            border: 1px solid #cbd5e1;
+            background: #fefefe;
+            font-size: 0.95rem;
+            outline: none;
+            transition: 0.2s;
+        }
+        select:focus {
+            border-color: #2c6e9e;
+            box-shadow: 0 0 0 2px #c2e0ff;
+        }
+        .time-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            max-height: 280px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+        .time-option {
+            background: #f8fafc;
+            border: 1px solid #cfdfed;
+            border-radius: 60px;
+            padding: 10px 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.1s;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .time-option.selected {
+            background: #2c6e9e;
+            border-color: #2c6e9e;
+            color: white;
+            box-shadow: 0 2px 8px rgba(44,110,158,0.3);
+        }
+        .time-option.disabled {
+            background: #e9ecef;
+            color: #9aa9b5;
+            cursor: not-allowed;
+            opacity: 0.6;
+            text-decoration: line-through;
+            border-color: #cfdde6;
+        }
+        .time-option:not(.disabled):hover {
+            background: #cfe3f5;
+            transform: scale(0.98);
+        }
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            padding: 12px 24px 24px;
+        }
+        .btn-modal {
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .btn-confirm {
+            background: #1f8a4c;
+            color: white;
+        }
+        .btn-cancel {
+            background: #e2e8f0;
+        }
+        .info-note {
+            font-size: 12px;
+            color: #6c7a89;
+            margin-top: 12px;
+            text-align: center;
+        }
+        .status-badge {
+            background: #ecfdf3;
+            color: #067647;
+            border-radius: 20px;
+            padding: 2px 8px;
+            font-size: 11px;
+            font-weight: normal;
+        }
+        footer {
+            text-align: right;
+            font-size: 12px;
+            margin-top: 18px;
+            color: #6c7e97;
+        }
+        /* Toast thông báo */
+        .toast-notify {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) scale(0.9);
+            background: #1e293b;
+            backdrop-filter: blur(12px);
+            background: rgba(30, 41, 59, 0.95);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.2s, transform 0.2s;
+            pointer-events: none;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 0.3px;
+        }
+        .toast-notify.show {
+            opacity: 1;
+            transform: translateX(-50%) scale(1);
+        }
+        .toast-notify.success {
+            background: #0f3b2c;
+            border-left: 4px solid #2ecc71;
+        }
+        .toast-notify.error {
+            background: #5a1e1e;
+            border-left: 4px solid #e74c3c;
+        }
+        .toast-notify.warning {
+            background: #6b4c1b;
+            border-left: 4px solid #f39c12;
+        }
+        @media (max-width: 640px) {
+            .toast-notify { white-space: normal; width: 85%; text-align: center; font-size: 0.8rem; padding: 10px 20px; }
+        }
+/* Loading Modal */
+.loader-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(5px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+.loader-box {
+    background: white;
+    padding: 30px 40px;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    text-align: center;
+}
+.spinner {
+    width: 40px; height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #2c6e9e;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 15px;
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+#toggleDesktopBtn {
+    display: none !important;
+}
+    </style>
+</head>
+<body>
+<div id="passwordModal" class="modal-overlay">
+    <div class="modal-container" style="width: 350px;">
+        <div class="modal-header">🔑 Xác thực</div>
+        <div class="modal-body">
+            <label>Nhập mật khẩu:</label>
+            <input type="password" id="passInput" style="width: 100%; padding: 10px; border-radius: 20px; border: 1px solid #ccc;">
+        </div>
+        <div class="modal-footer">
+            <button class="btn-modal btn-cancel" id="cancelPassBtn">Huỷ</button>
+            <button class="btn-modal btn-confirm" id="confirmPassBtn">Xác nhận</button>
+        </div>
+    </div>
+</div>
+<div class="container">
+    <div class="toolbar">
+	
+        <button class="btn" id="listPatientBtn" style="background: #e67e22; color: white;">📋 DS Bệnh chờ</button>
+		<button class="btn" id="freeTimeBtn" style="background:#8e44ad;color:white;">🕐 Xuất giờ trống</button>
+        <button class="btn btn-primary" id="refreshBtn">🔄 Tải lại dữ liệu</button>
+        <button class="btn btn-save" id="saveToDropboxBtn">💾 Lưu toàn bộ dữ liệu</button>
+    </div>
+    <div style="overflow-x: auto;">
+        <table id="mainScheduleTable">
+            <thead>
+                <tr>
+                    <th>STT</th>
+                    <th>Tên</th>
+                    <th>Điện châm</th>
+                    <th>Máy</th>
+                    <th>Chiếu đèn</th>
+                    <th>Đèn</th>
+                    <th>Xoa bóp</th>
+                    <th>Thuỷ châm</th>
+<th>Giác hơi</th>
+<th>Xoa bóp vùng</th>
+                    <th>Ghi chú</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <!-- Dữ liệu sẽ được inject bằng js -->
+            </tbody>
+        </table>
+    </div>
+    <footer>Design by Dr.Châu
+<br/><button id="toggleDesktopBtn" class="btn" style="background: #e67e22; color: white;">Giao diện máy tính</button>
+</footer>
+</div>
+
+<!-- Modal popup đẹp cho thủy châm -->
+<div id="thuyChamModal" class="modal-overlay">
+    <div class="modal-container">
+        <div class="modal-header">
+            📅 Chọn khung giờ
+            <span id="closeModalBtn">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label>🧑‍⚕️ Bệnh nhân:</label>
+                <div id="modalPatientName" style="background:#eef2f7; padding: 8px 14px; border-radius: 40px; font-weight: bold;">---</div>
+            </div>
+            <div class="form-group">
+                <label>🗓️ Chọn thứ (loại ngày):</label>
+                <select id="dayTypeSelect">
+                    <option value="2-4-6" selected>Thứ 2-4-6</option>
+                    <option value="3-5">Thứ 3-5</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>⏰ Khung giờ:</label>
+                <div id="timeSlotContainer" class="time-grid">
+                    <!-- dynamic time slots -->
+                </div>
+            </div>
+        </div>
+	
+        <div class="modal-footer">
+            <button id="deleteModalBtn" style="background: #e53e3e; color: white; margin-right: auto; display: none; border-radius: 50px; border: none; font-weight: bold; padding: 10px 20px; cursor: pointer;">🗑️ Xóa lịch</button>
+            <button class="btn-modal btn-cancel" id="cancelModalBtn">Huỷ</button>
+            <button class="btn-modal btn-confirm" id="confirmModalBtn">Xác nhận</button>
+        </div>
+    </div>
+</div>
+<div id="extraModal" class="modal-overlay">
+    <div class="modal-container">
+        <div class="modal-header">
+            <div id="extraTitle">📅 Chọn khung giờ</div>
+            <span id="extraCloseBtn">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label>🧑‍⚕️ Bệnh nhân:</label>
+                <div id="extraPatientName" style="background:#eef2f7; padding: 8px 14px; border-radius: 40px; font-weight: bold;">---</div>
+            </div>
+            <div class="form-group">
+                <label>⏰ Khung giờ:</label>
+                <div id="extraSlotContainer"></div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button id="extraDeleteBtn" style="background: #e53e3e; color: white; margin-right: auto; display: none; border-radius: 50px; border: none; font-weight: bold; padding: 10px 20px; cursor: pointer;">🗑️ Xóa lịch</button>
+            <button class="btn-modal btn-cancel" id="extraCancelBtn">Huỷ</button>
+            <button class="btn-modal btn-confirm" id="extraConfirmBtn">Xác nhận</button>
+        </div>
+    </div>
+</div>
+<div id="patientListModal" class="modal-overlay">
+    <div class="modal-container" style="width: 1300px; max-width: 95%;">
+        <div class="modal-header">
+            🏥 Danh sách bệnh nhân chưa nhập thủ thuật
+            <span onclick="document.getElementById('patientListModal').classList.remove('active')">&times;</span>
+        </div>
+        <div class="modal-body" style="overflow: auto; max-height: 80vh;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+                <thead>
+                    <tr style="background: #f1f5f9;">
+                        <th>STT</th><th>Họ tên</th><th>Tuổi</th><th>Phòng</th><th>Loại</th><th>Vào</th><th>Ra</th><th>Nằm</th>
+                    </tr>
+                </thead>
+                <tbody id="patientListBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<div id="freeTimeModal" class="modal-overlay">
+<div class="modal-container" style="width: 1250px; max-width: 96%;">
+        <div class="modal-header">
+            🕐 Xuất giờ trống
+            <span onclick="document.getElementById('freeTimeModal').classList.remove('active')">&times;</span>
+        </div>
+        <div class="modal-body" style="overflow:auto; max-height:70vh; padding:16px 20px;">
+            <div style="display:flex; gap:10px; align-items:center; margin-bottom:12px; flex-wrap:wrap;">
+                <b>Loại ngày:</b>
+                <button class="btn-modal ft-day" data-day="2-4-6">Thứ 2-4-6</button>
+                <button class="btn-modal ft-day" data-day="3-5">Thứ 3-5</button>
+            </div>
+            <table style="width:100%; border-collapse:collapse; font-size:14px;">
+                <thead>
+                    <tr style="background:#f1f5f9;">
+                        <th style="width:60px;"><input type="checkbox" id="ftCheckAll" checked title="Chọn/bỏ tất cả"></th>
+                        <th style="width:50px;">STT</th>
+                        <th style="text-align:left;">Tên</th>
+                        <th style="text-align:left;">Giờ trống (xem trước)</th>
+                        <th style="width:70px;">A5</th>
+                    </tr>
+                </thead>
+                <tbody id="freeTimeBody"></tbody>
+            </table>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-modal btn-cancel" onclick="document.getElementById('freeTimeModal').classList.remove('active')">Đóng</button>
+            <button class="btn-modal btn-confirm" id="ftExportA4Btn">🖨️ Xuất A4 (PDF / In)</button>
+        </div>
+    </div>
+</div>
+<!-- Toast thông báo -->
+<div id="globalToast" class="toast-notify">
+    <span>📢</span> <span id="toastMessage">Thông báo</span>
+</div>
+
+<script>
+
+    // ---------- CẤU HÌNH DROPBOX ----------
+    const DROPBOX_REFRESH_TOKEN = "yvVdSnOoxgsAAAAAAAAAAYwqRQmU9NPgvKrMmzAL2JY9QqutemeEsykD9LmlQcRr";
+    const APP_KEY = "qzy5kclrf827aey";
+    const APP_SECRET = "6jlsunzjqr3s3nh";
+    const DROPBOX_PATH = "/lichbschau_v3.json";
+
+    function showToast(message, type = "success") {
+        const toastEl = document.getElementById('globalToast');
+        const msgSpan = document.getElementById('toastMessage');
+        msgSpan.innerText = message;
+        toastEl.className = `toast-notify ${type}`;
+        toastEl.classList.add('show');
+        setTimeout(() => {
+            toastEl.classList.remove('show');
+        }, 2800);
+    }
+
+    async function getDropboxAccessToken() {
+        const url = "https://api.dropbox.com/oauth2/token";
+        const params = new URLSearchParams();
+        params.append("grant_type", "refresh_token");
+        params.append("refresh_token", DROPBOX_REFRESH_TOKEN);
+        params.append("client_id", APP_KEY);
+        params.append("client_secret", APP_SECRET);
+
+        const response = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: params
+        });
+        if (!response.ok) {
+            const errText = await response.text();
+            throw new Error("Lỗi refresh token Dropbox: " + errText);
+        }
+        const data = await response.json();
+        return data.access_token;
+    }
+
+    const ADMIN_PASSWORD = "1"; 
+    const passModal = document.getElementById('passwordModal');
+    const passInput = document.getElementById('passInput');
+
+    function requestPassword(callback) {
+        passModal.classList.add('active');
+        setTimeout(() => {
+            passInput.focus();
+            passInput.select();
+        }, 120);
+
+        const confirmHandler = () => {
+            if (passInput.value === ADMIN_PASSWORD) {
+                passModal.classList.remove('active');
+                passInput.value = "";
+                callback();
+            } else {
+                showToast("Mật khẩu không đúng!", "error");
+                passInput.focus();
+                passInput.select();
+            }
+        };
+
+        document.getElementById('confirmPassBtn').onclick = confirmHandler;
+        passInput.onkeydown = (e) => {
+            if (e.key === 'Enter') confirmHandler();
+        };
+    }
+
+    document.getElementById('cancelPassBtn').onclick = () => passModal.classList.remove('active');
+
+    const rawRowsData = [
+		{ dienCham: "08:00 - 08:25", may: "ĐA13", chieuDen: "08:06 - 08:21", den: "13", xoaBop: "09:31-10:01 (Khiêm)" },
+        { dienCham: "08:08 - 08:33", may: "ĐA14", chieuDen: "08:14 - 08:29", den: "14", xoaBop: "09:03-09:33 (Ngân)" },
+        { dienCham: "08:16 - 08:41", may: "ĐA15", chieuDen: "08:22 - 08:37", den: "3", xoaBop: "09:34-10:04 (Ngân)" },
+        { dienCham: "08:33 - 08:58", may: "ĐA16", chieuDen: "08:39 - 08:54", den: "13", xoaBop: "09:34-10:04 (Minh)" },
+        { dienCham: "08:41 - 09:06", may: "ĐA17", chieuDen: "08:47 - 09:02", den: "14", xoaBop: "10:05-10:35 (Ngân)" },
+        { dienCham: "08:58 - 09:23", may: "ĐA18", chieuDen: "09:04 - 09:19", den: "3", xoaBop: "10:05-10:35 (Minh)" },
+        { dienCham: "09:06 - 09:31", may: "ĐA13", chieuDen: "09:12 - 09:27", den: "13", xoaBop: "10:02-10:32 (Khiêm)" },
+        { dienCham: "09:24 - 09:49", may: "ĐA14", chieuDen: "09:30 - 09:45", den: "14", xoaBop: "08:32-09:02 (Minh)" },
+        { dienCham: "09:32 - 09:57", may: "ĐA15", chieuDen: "09:38 - 09:53", den: "3", xoaBop: "10:33-11:03 (Khiêm)" },
+        { dienCham: "09:40 - 10:05", may: "ĐA16", chieuDen: "09:46 - 10:01", den: "13", xoaBop: "10:36-11:06 (Minh)" },
+        { dienCham: "09:48 - 10:13", may: "ĐA17", chieuDen: "09:54 - 10:09", den: "14", xoaBop: "10:36-11:06 (Ngân)" },
+        { dienCham: "10:05 - 10:30", may: "ĐA18", chieuDen: "10:11 - 10:26", den: "3", xoaBop: "09:03-09:33 (Minh)" },
+        { dienCham: "10:13 - 10:38", may: "ĐA13", chieuDen: "10:19 - 10:34", den: "13", xoaBop: "07:30-08:00 (Minh)" },
+        { dienCham: "10:30 - 10:55", may: "ĐA14", chieuDen: "10:36 - 10:51", den: "14", xoaBop: "08:01-08:31 (Ngân)" },
+        { dienCham: "10:38 - 11:03", may: "ĐA15", chieuDen: "10:44 - 10:59", den: "3", xoaBop: "08:32-09:02 (Ngân)" },
+        { dienCham: "10:55 - 11:20", may: "ĐA16", chieuDen: "11:01 - 10:16", den: "13", xoaBop: "07:30-08:00 (Ngân)" },
+        { dienCham: "11:03 - 10:28", may: "ĐA17", chieuDen: "11:09 - 10:43", den: "14", xoaBop: "08:01-08:31 (Minh)" },
+        { dienCham: "15:00 - 15:25", may: "ĐA18", chieuDen: "15:06 - 15:21", den: "3", xoaBop: "13:30-14:00 (Ngân)" },
+        { dienCham: "15:08 - 15:33", may: "ĐA13", chieuDen: "15:14 - 15:29", den: "13", xoaBop: "13:30-14:00 (Minh)" },
+        { dienCham: "15:16 – 15:41", may: "ĐA14", chieuDen: "15:22 - 15:37", den: "14", xoaBop: "14:01-14:31 (Minh)" },
+        { dienCham: "15:33-15:58", may: "ĐA15", chieuDen: "15:39-15:54", den: "3", xoaBop: "14:01-14:31 (Ngân)" },
+        { dienCham: "15:41:16:06", may: "ĐA16", chieuDen: "15:47:16:02", den: "13", xoaBop: "14:32-15:02 (Minh)" },
+        { dienCham: "15:58-16:23", may: "ĐA17", chieuDen: "16:04-16:19", den: "14", xoaBop: "15:03-15:33 (Minh)" },
+        { dienCham: "16:06-16:31", may: "ĐA18", chieuDen: "16:12-16:27", den: "3", xoaBop: "15:03-15:33 (Ngân)" },
+        { dienCham: "16:14-16:39", may: "ĐA13", chieuDen: "16:20-16:35", den: "13", xoaBop: "15:34-16:04 (Minh)" },
+        { dienCham: "16:31-16:56", may: "ĐA14", chieuDen: "16:37-16:52", den: "14", xoaBop: "15:34-16:04 (Ngân)" }
+    ];
+
+    let scheduleData = [];
+    let patientsData = [];
+    let patientLatestMap = new Map();
+    let pendingPatientName = "";
+
+    async function loadPatientsJson() {
+        try {
+            const accessToken = await getDropboxAccessToken();
+            const response = await fetch(
+                "https://content.dropboxapi.com/2/files/download",
+                {
+                    method: "POST",
+                    headers: {
+                        "Authorization": `Bearer ${accessToken}`,
+                        "Dropbox-API-Arg": JSON.stringify({ path: "/patients.json" })
+                    }
+                }
+            );
+
+            if (!response.ok) {
+                console.warn('Không tải được patients.json');
+                return;
+            }
+
+            patientsData = await response.json();
+            buildLatestPatientMap();
+            renderTable();
+            updatePatientNameColors();
+
+        } catch (err) {
+            console.error('Lỗi đọc patients.json:', err);
+        }
+    }
+
+    function normalizePatientName(name) {
+        return String(name || "")
+            .normalize("NFC")
+            .replace(/[\r\n\t]+/g, " ")
+            .replace(/\s+/g, " ")
+            .trim()
+            .toUpperCase();
+    }
+
+    function buildLatestPatientMap() {
+        patientLatestMap.clear();
+        patientsData.forEach(patient => {
+            const name = normalizePatientName(patient.fullName);
+            if (!name) return;
+            const admissionDate = new Date(patient.admissionDate || '1900-01-01');
+            if (!patientLatestMap.has(name)) {
+                patientLatestMap.set(name, patient);
+                return;
+            }
+            const current = patientLatestMap.get(name);
+            const currentAdmission = new Date(current.admissionDate || '1900-01-01');
+            if (admissionDate > currentAdmission) {
+                patientLatestMap.set(name, patient);
+            }
+        });
+    }
+
+    function updatePatientNameColors() {
+        const today = new Date();
+        today.setHours(0,0,0,0);
+
+        document.querySelectorAll('#tableBody tr').forEach(tr => {
+            const nameCell = tr.children[1];
+            if (!nameCell) return;
+
+            const name = normalizePatientName(nameCell.textContent);
+            nameCell.style.color = '';
+            nameCell.style.fontWeight = '';
+
+            if (!name) return;
+
+            const patient = patientLatestMap.get(name);
+            if (!patient) {
+                nameCell.style.color = '#008000';
+                nameCell.style.fontWeight = 'bold';
+                return;
+            }
+
+            const dischargeDate = new Date(patient.dischargeDate);
+            if (dischargeDate < today) {
+                nameCell.style.color = '#d60000';
+                nameCell.style.fontWeight = 'bold';
+            }
+        });
+    }
+
+    function initScheduleData() {
+        scheduleData = rawRowsData.map((row, idx) => ({
+            id: idx,
+            patientName: "",
+            dienCham: row.dienCham,
+            may: row.may,
+            chieuDen: row.chieuDen,
+            den: row.den,
+            xoaBop: row.xoaBop,
+            thuyCham: null,
+            giacHoi: null,
+            xoaBopVung: null,
+            note: ""
+        }));
+    }
+    initScheduleData();
+
+    const TIME_SLOTS = [
+         "13:30-13:55", "13:41-14:06", "13:52-14:17",
+        "14:03-14:28", "14:14-14:39", "14:25-14:50", "14:36-15:01", "14:47-15:12"
+    ];
+
+    function parseTimeToMinutes(timeStr) {
+        if (!timeStr) return null;
+        let clean = timeStr.trim().toLowerCase().replace('h', ':');
+        let parts = clean.split(':');
+        if (parts.length >= 2) {
+            let h = parseInt(parts[0], 10);
+            let m = parseInt(parts[1], 10);
+            if (!isNaN(h) && !isNaN(m)) return h * 60 + m;
+        }
+        return null;
+    }
+
+    function parseRange(rangeStr) {
+        if (!rangeStr) return null;
+        let clean = rangeStr.split('(')[0].trim();
+        let parts = clean.split('-');
+        if (parts.length === 2) {
+            let start = parseTimeToMinutes(parts[0]);
+            let end = parseTimeToMinutes(parts[1]);
+            if (start !== null && end !== null) {
+                return { start, end };
+            }
+        }
+        return null;
+    }
+
+    function isOverlapping(rangeStr1, rangeStr2) {
+        let r1 = parseRange(rangeStr1);
+        let r2 = parseRange(rangeStr2);
+        if (!r1 || !r2) return false;
+        return (r1.start < r2.end && r1.end > r2.start);
+    }
+
+    function hasXoaBopProcedure(rowIdx) {
+        const row = scheduleData[rowIdx];
+        if (!row) return false;
+        
+        const patientName = normalizePatientName(row.patientName);
+        if (patientName && patientLatestMap.has(patientName)) {
+            const patient = patientLatestMap.get(patientName);
+            const xoaBopCount = Number(patient?.procedure?.xoaBop || 0);
+            return xoaBopCount > 0;
+        }
+
+        return !!(row.xoaBop && row.xoaBop.trim() !== "");
+    }
+
+    function renderTable() {
+        const tbody = document.getElementById('tableBody');
+        tbody.innerHTML = '';
+        scheduleData.forEach((row, idx) => {
+            const tr = document.createElement('tr');
+            
+            const tdSTT = document.createElement('td');
+            tdSTT.innerText = idx + 1;
+            tdSTT.style.textAlign = 'center';
+            tdSTT.style.cursor = 'pointer';
+            tdSTT.style.backgroundColor = '#f8fafc';
+            tdSTT.title = "Click để dán tên bệnh nhân đã chọn";
+            
+            tdSTT.onclick = () => {
+                if (typeof pendingPatientName !== 'undefined' && pendingPatientName) {
+                    scheduleData[idx].patientName = pendingPatientName;
+                    renderTable();
+                    showToast(`Đã dán: ${pendingPatientName} vào dòng ${idx + 1}`, "success");
+                    pendingPatientName = "";
+                } else {
+                    showToast("Vui lòng chọn tên bệnh nhân từ danh sách trước!", "warning");
+                }
+            };
+            tr.appendChild(tdSTT);
+            
+            const tdName = document.createElement('td');
+            tdName.setAttribute('contenteditable', 'true');
+            tdName.classList.add('editable-name');
+            tdName.innerText = row.patientName || "";
+
+            tdName.addEventListener('blur', (e) => {
+                scheduleData[idx].patientName = e.target.innerText.trim();
+                updatePatientNameColors();
+            });
+
+            const patientName = normalizePatientName(row.patientName);
+            const patient = patientLatestMap.get(patientName);
+            const procedure = patient?.procedure || {};
+
+            const tdDienCham = createTd(row.dienCham);
+            const tdMay = createTd(row.may);
+            const tdChieuDen = createTd(row.chieuDen);
+            const tdDen = createTd(row.den);
+            const tdXoaBop = createTd(row.xoaBop);
+
+            function dimCell(td) {
+                td.style.background = '#f3f4f6';
+                td.style.color = '#9ca3af';
+            }
+
+            const dienChamCount = Number(procedure.dienCham || 0);
+            if (patient && dienChamCount <= 0) {
+                dimCell(tdDienCham);
+                dimCell(tdMay);
+            }
+
+            const chieuDenCount = Number(procedure.chieuDen || 0);
+            if (patient && chieuDenCount <= 0) {
+                dimCell(tdChieuDen);
+                dimCell(tdDen);
+            }
+
+            const xoaBopCount = Number(procedure.xoaBop || 0);
+            if (patient && xoaBopCount <= 0) {
+                dimCell(tdXoaBop);
+            }
+            
+            const tdThuyCham = document.createElement('td');
+            tdThuyCham.classList.add('thuy-cham-cell');
+            let thuyText = "";
+            if (row.thuyCham) {
+                thuyText = `${row.thuyCham.dayType} | ${row.thuyCham.timeSlot}`;
+            } else {
+                thuyText = "";
+                tdThuyCham.style.fontStyle = "italic";
+            }
+            tdThuyCham.innerText = thuyText;
+            tdThuyCham.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openModalForRow(idx);
+            });
+
+            // --- Thêm Cột Ghi chú ---
+            const tdNote = document.createElement('td');
+            tdNote.setAttribute('contenteditable', 'true');
+            tdNote.classList.add('editable-note');
+            tdNote.innerText = row.note || "";
+            tdNote.addEventListener('blur', (e) => {
+                scheduleData[idx].note = e.target.innerText.trim();
+            });
+
+            tr.appendChild(tdName);
+            tr.appendChild(tdDienCham);
+            tr.appendChild(tdMay);
+            tr.appendChild(tdChieuDen);
+            tr.appendChild(tdDen);
+            tr.appendChild(tdXoaBop);
+            tr.appendChild(tdThuyCham);
+            tr.appendChild(createExtraCell(idx, 'giacHoi'));
+            tr.appendChild(createExtraCell(idx, 'xoaBopVung'));
+            tr.appendChild(tdNote);
+            tbody.appendChild(tr);
+        });
+
+        setTimeout(updatePatientNameColors, 50);
+    }
+
+    function createTd(content) { const td = document.createElement('td'); td.innerText = content; return td; }
+
+    // Modal logic
+    let currentRowIndex = null;
+    const modal = document.getElementById('thuyChamModal');
+    const dayTypeSelect = document.getElementById('dayTypeSelect');
+    const timeSlotContainer = document.getElementById('timeSlotContainer');
+    const modalPatientNameSpan = document.getElementById('modalPatientName');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const cancelModalBtn = document.getElementById('cancelModalBtn');
+    const confirmModalBtn = document.getElementById('confirmModalBtn');
+    const deleteModalBtn = document.getElementById('deleteModalBtn');
+    let selectedTimeSlot = null;
+
+    function openModalForRow(rowIdx) {
+        currentRowIndex = rowIdx;
+        const patient = scheduleData[rowIdx].patientName || "(chưa có tên)";
+        modalPatientNameSpan.innerText = patient;
+        deleteModalBtn.style.display = scheduleData[rowIdx].thuyCham ? 'block' : 'none';
+        dayTypeSelect.value = scheduleData[rowIdx].thuyCham ? scheduleData[rowIdx].thuyCham.dayType : "2-4-6";
+        selectedTimeSlot = scheduleData[rowIdx].thuyCham ? scheduleData[rowIdx].thuyCham.timeSlot : null;
+        renderTimeSlots();
+        modal.classList.add('active');
+    }
+
+    function renderTimeSlots() {
+        const dayType = dayTypeSelect.value;
+        if (!dayType) return;
+        
+        let occupiedSlots = [];
+        scheduleData.forEach((item, idx) => {
+            if (idx !== currentRowIndex && item.thuyCham && item.thuyCham.dayType === dayType) {
+                occupiedSlots.push(item.thuyCham.timeSlot);
+            }
+        });
+
+        const grid = document.createElement('div');
+        grid.className = 'time-grid';
+        TIME_SLOTS.forEach(slot => {
+            const slotDiv = document.createElement('div');
+            slotDiv.className = 'time-option';
+            
+            const isTakenByOther = occupiedSlots.includes(slot);
+            const row = scheduleData[currentRowIndex];
+            const hasXoaBop = hasXoaBopProcedure(currentRowIndex);
+            const isConflictWithXoaBop = hasXoaBop && isOverlapping(slot, row.xoaBop);
+
+            if (isTakenByOther) {
+                slotDiv.classList.add('disabled');
+                slotDiv.innerText = slot + " (đã đặt)";
+            } else if (isConflictWithXoaBop) {
+                slotDiv.classList.add('disabled');
+                slotDiv.innerText = slot + " (trùng xoa bóp)";
+            } else {
+                slotDiv.innerText = slot;
+                if (selectedTimeSlot === slot) slotDiv.classList.add('selected');
+                slotDiv.addEventListener('click', () => {
+                    document.querySelectorAll('#timeSlotContainer .time-option').forEach(el => el.classList.remove('selected'));
+                    slotDiv.classList.add('selected');
+                    selectedTimeSlot = slot;
+                });
+            }
+            grid.appendChild(slotDiv);
+        });
+        timeSlotContainer.innerHTML = '';
+        timeSlotContainer.appendChild(grid);
+    }
+
+    dayTypeSelect.addEventListener('change', () => {
+        selectedTimeSlot = null;
+        renderTimeSlots();
+    });
+
+    function closeModal() { modal.classList.remove('active'); currentRowIndex = null; selectedTimeSlot = null; }
+    
+    confirmModalBtn.addEventListener('click', () => {
+        if (currentRowIndex === null) return;
+        const dayType = dayTypeSelect.value;
+        if (!dayType) { showToast("Vui lòng chọn loại ngày (Thứ 2-4-6 hoặc 3-5)", "warning"); return; }
+        if (!selectedTimeSlot) { showToast("Vui lòng chọn khung giờ cho thủy châm", "warning"); return; }
+        
+        const conflict = scheduleData.some((item, idx) => idx !== currentRowIndex && item.thuyCham && item.thuyCham.dayType === dayType && item.thuyCham.timeSlot === selectedTimeSlot);
+        if (conflict) { showToast("Khung giờ này đã được đặt bởi bệnh nhân khác, không thể chọn.", "error"); return; }
+        
+        const row = scheduleData[currentRowIndex];
+        if (hasXoaBopProcedure(currentRowIndex) && isOverlapping(selectedTimeSlot, row.xoaBop)) {
+            showToast("Bệnh nhân trùng giờ Xoa bóp (" + row.xoaBop + "), vui lòng chọn giờ khác!", "error");
+            return;
+        }
+
+        scheduleData[currentRowIndex].thuyCham = { dayType: dayType, timeSlot: selectedTimeSlot };
+        renderTable();
+        showToast(`Đã đặt lịch thủy châm cho ${scheduleData[currentRowIndex].patientName || "bệnh nhân"} thành công!`, "success");
+        closeModal();
+    });
+
+    deleteModalBtn.addEventListener('click', () => {
+        if (currentRowIndex === null) return;
+        if (scheduleData[currentRowIndex].thuyCham) {
+            scheduleData[currentRowIndex].thuyCham = null;
+            renderTable();
+            showToast("Đã xóa lịch thủy châm thành công.", "success");
+            closeModal();
+        } else {
+            showToast("Không có lịch để xóa.", "warning");
+            closeModal();
+        }
+    });
+
+    closeModalBtn.addEventListener('click', closeModal);
+    cancelModalBtn.addEventListener('click', closeModal);
+    window.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    // ================= GIÁC HƠI & XOA BÓP VÙNG =================
+    const GIAC_HOI_SLOTS = [
+        "11:11-11:26 (Châu)","11:04-11:19 (Khiêm)", "11:07-11:22 (Minh)", "11:07-11:22 (Ngân)", "11:10-11:25 (Khiêm)",
+		
+		"16:39-16:54 (Châu)", "16:45-17:00 (Châu)", 
+        "15:01-15:16 (Khiêm)", "15:07-15:22 (Khiêm)", "15:13-15:28 (Khiêm)", "15:19-15:34 (Khiêm)",
+        "15:25-15:40 (Khiêm)", "15:31-15:46 (Khiêm)", "15:37-15:52 (Khiêm)","15:43-15:58 (Khiêm)","15:49-15:58 (Khiêm)","15:55-16:10 (Khiêm)",
+	"16:01-16:16 (Khiêm)","16:07-16:22 (Khiêm)","16:13-16:28 (Khiêm)","16:19-16:34 (Khiêm)","16:25-16:40 (Khiêm)","16:31-16:46 (Khiêm)","16:37-16:52 (Khiêm)","16:43-16:58 (Khiêm)",
+        "15:34-15:49 (Ngân)","15:40-15:55 (Ngân)","15:46-16:01 (Ngân)","15:52-16:07 (Ngân)","15:58-16:13 (Ngân)","16:04-16:19 (Ngân)","16:10-16:25 (Ngân)",
+	"16:16-16:31 (Ngân)","16:22-16:37 (Ngân)","16:28-16:43 (Ngân)","16:34-16:49 (Ngân)","16:40-16:55 (Ngân)",      
+	"15:34-15:49 (Minh)","15:40-15:55 (Minh)","15:46-16:01 (Minh)","15:52-16:07 (Minh)","15:58-16:13 (Minh)","16:04-16:19 (Minh)","16:10-16:25 (Minh)",
+	"16:16-16:31 (Minh)","16:22-16:37 (Minh)","16:28-16:43 (Minh)","16:34-16:49 (Minh)","16:40-16:55 (Minh)",
+    ];
+    const XOA_BOP_VUNG_SLOTS = [
+        "11:11-11:26 (Châu)", "11:04-11:19 (Khiêm)","11:07-11:22 (Minh)", "11:07-11:22 (Ngân)","16:39-16:54 (Châu)",
+		 "15:01-15:16 (Khiêm)", "15:07-15:22 (Khiêm)", "15:13-15:28 (Khiêm)", "15:19-15:34 (Khiêm)",
+        "15:25-15:40 (Khiêm)", "15:31-15:46 (Khiêm)", "15:37-15:52 (Khiêm)","15:43-15:58 (Khiêm)","15:49-15:58 (Khiêm)","15:55-16:10 (Khiêm)",
+	"16:01-16:16 (Khiêm)","16:07-16:22 (Khiêm)","16:13-16:28 (Khiêm)","16:19-16:34 (Khiêm)","16:25-16:40 (Khiêm)","16:31-16:46 (Khiêm)","16:37-16:52 (Khiêm)","16:43-16:58 (Khiêm)",
+		
+      "15:34-15:49 (Minh)","15:50-16:05 (Minh)",
+"16:06-16:21 (Minh)","16:22-16:37 (Minh)", "16:38-16:53 (Minh)",
+      "15:34-15:49 (Ngân)","15:50-16:05 (Ngân)",
+"16:06-16:21 (Ngân)","16:22-16:37 (Ngân)", "16:38-16:53 (Ngân)",
+    ];
+    const EXTRA_CONFIG = {
+        giacHoi:    { label: "giác hơi",     slots: GIAC_HOI_SLOTS },
+        xoaBopVung: { label: "xoa bóp vùng", slots: XOA_BOP_VUNG_SLOTS }
+    };
+
+    let extraRowIndex = null, extraField = null, extraSelectedSlot = null;
+    const extraModal = document.getElementById('extraModal');
+    const extraContainer = document.getElementById('extraSlotContainer');
+    const extraDeleteBtn = document.getElementById('extraDeleteBtn');
+
+    function createExtraCell(idx, field) {
+        const td = document.createElement('td');
+        td.classList.add('thuy-cham-cell');
+        td.innerText = scheduleData[idx][field] || "";
+        td.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openExtraModal(idx, field);
+        });
+        return td;
+    }
+
+    // Các khung giờ (giác hơi + xoa bóp vùng) đã có người khác chọn
+    function getTakenExtraSlots() {
+        const taken = new Set();
+        scheduleData.forEach((item, idx) => {
+            if (item.giacHoi && !(idx === extraRowIndex && extraField === 'giacHoi')) taken.add(item.giacHoi);
+            if (item.xoaBopVung && !(idx === extraRowIndex && extraField === 'xoaBopVung')) taken.add(item.xoaBopVung);
+        });
+        return taken;
+    }
+
+    // Các giờ thủ thuật khác của chính bệnh nhân này
+    function getOwnBusyRanges(rowIdx, excludeField) {
+        const row = scheduleData[rowIdx];
+        const list = [];
+        const name = normalizePatientName(row.patientName);
+        const patient = name ? patientLatestMap.get(name) : null;
+        const procedure = patient?.procedure || {};
+
+        if (!patient || Number(procedure.dienCham || 0) > 0) list.push({ label: "điện châm", range: row.dienCham });
+        if (hasXoaBopProcedure(rowIdx)) list.push({ label: "xoa bóp", range: row.xoaBop });
+        if (row.thuyCham) list.push({ label: "thuỷ châm", range: row.thuyCham.timeSlot });
+        if (excludeField !== 'giacHoi' && row.giacHoi) list.push({ label: "giác hơi", range: row.giacHoi });
+        if (excludeField !== 'xoaBopVung' && row.xoaBopVung) list.push({ label: "xoa bóp vùng", range: row.xoaBopVung });
+        return list;
+    }
+
+    // Lấy tên người làm trong ngoặc, vd "11:04-11:19 (Khiêm)" -> "Khiêm"
+    function getStaffName(slot) {
+        const m = /\(([^)]+)\)\s*$/.exec(slot || "");
+        return m ? m[1].trim() : "";
+    }
+
+    // Slot này có giao giờ với cột còn lại (giác hơi <-> xoa bóp vùng) của cùng 1 người làm không?
+    function getStaffConflict(slot) {
+        const staff = getStaffName(slot);
+        if (!staff) return null;
+        const otherField = extraField === 'giacHoi' ? 'xoaBopVung' : 'giacHoi';
+        for (let i = 0; i < scheduleData.length; i++) {
+            const other = scheduleData[i][otherField];
+            if (!other) continue;
+            if (getStaffName(other) === staff && isOverlapping(slot, other)) {
+                return {
+                    label: EXTRA_CONFIG[otherField].label,
+                    range: other,
+                    patient: scheduleData[i].patientName || ("dòng " + (i + 1))
+                };
+            }
+        }
+        return null;
+    }
+
+
+    function openExtraModal(rowIdx, field) {
+        extraRowIndex = rowIdx;
+        extraField = field;
+        extraSelectedSlot = scheduleData[rowIdx][field] || null;
+        document.getElementById('extraTitle').innerText = "📅 Chọn khung giờ " + EXTRA_CONFIG[field].label;
+        document.getElementById('extraPatientName').innerText = scheduleData[rowIdx].patientName || "(chưa có tên)";
+        extraDeleteBtn.style.display = extraSelectedSlot ? 'block' : 'none';
+        renderExtraSlots();
+        extraModal.classList.add('active');
+    }
+
+    function closeExtraModal() {
+        extraModal.classList.remove('active');
+        extraRowIndex = null; extraField = null; extraSelectedSlot = null;
+    }
+
+    function renderExtraSlots() {
+        const taken = getTakenExtraSlots();
+        const busy = getOwnBusyRanges(extraRowIndex, extraField);
+
+        const grid = document.createElement('div');
+        grid.className = 'time-grid';
+        EXTRA_CONFIG[extraField].slots.forEach(slot => {
+            const slotDiv = document.createElement('div');
+            slotDiv.className = 'time-option';
+                       const conflict = busy.find(b => isOverlapping(slot, b.range));
+            const staffConflict = getStaffConflict(slot);
+
+            if (taken.has(slot)) {
+                slotDiv.classList.add('disabled');
+                slotDiv.innerText = slot + " (đã đặt)";
+                      } else if (conflict) {
+                slotDiv.classList.add('disabled');
+                slotDiv.innerText = slot + " (trùng " + conflict.label + ")";
+            } else if (staffConflict) {
+                slotDiv.classList.add('disabled');
+                slotDiv.innerText = slot + " (trùng " + staffConflict.label + " " + staffConflict.range + ")";
+            } else {
+                slotDiv.innerText = slot;
+                if (extraSelectedSlot === slot) slotDiv.classList.add('selected');
+                slotDiv.addEventListener('click', () => {
+                    document.querySelectorAll('#extraSlotContainer .time-option').forEach(el => el.classList.remove('selected'));
+                    slotDiv.classList.add('selected');
+                    extraSelectedSlot = slot;
+                });
+            }
+            grid.appendChild(slotDiv);
+        });
+        extraContainer.innerHTML = '';
+        extraContainer.appendChild(grid);
+    }
+
+    document.getElementById('extraConfirmBtn').addEventListener('click', () => {
+        if (extraRowIndex === null) return;
+        const cfg = EXTRA_CONFIG[extraField];
+        if (!extraSelectedSlot) { showToast("Vui lòng chọn khung giờ " + cfg.label, "warning"); return; }
+
+        if (getTakenExtraSlots().has(extraSelectedSlot)) {
+            showToast("Khung giờ này đã được đặt, không thể chọn.", "error");
+            return;
+        }
+        const conflict = getOwnBusyRanges(extraRowIndex, extraField).find(b => isOverlapping(extraSelectedSlot, b.range));
+        if (conflict) {
+            showToast("Bệnh nhân trùng giờ " + conflict.label + " (" + conflict.range + "), vui lòng chọn giờ khác!", "error");
+            return;
+        }
+        const staffConflict = getStaffConflict(extraSelectedSlot);
+        if (staffConflict) {
+            showToast("Người làm bị trùng giờ " + staffConflict.label + " (" + staffConflict.range + ") của " + staffConflict.patient + ", vui lòng chọn giờ khác!", "error");
+            return;
+        }
+        const name = scheduleData[extraRowIndex].patientName || "bệnh nhân";
+        scheduleData[extraRowIndex][extraField] = extraSelectedSlot;
+        renderTable();
+        showToast(`Đã đặt lịch ${cfg.label} cho ${name} thành công!`, "success");
+        closeExtraModal();
+    });
+
+    extraDeleteBtn.addEventListener('click', () => {
+        if (extraRowIndex === null) return;
+        const label = EXTRA_CONFIG[extraField].label;
+        scheduleData[extraRowIndex][extraField] = null;
+        renderTable();
+        showToast("Đã xóa lịch " + label + " thành công.", "success");
+        closeExtraModal();
+    });
+
+    document.getElementById('extraCloseBtn').addEventListener('click', closeExtraModal);
+    document.getElementById('extraCancelBtn').addEventListener('click', closeExtraModal);
+    window.addEventListener('click', (e) => { if (e.target === extraModal) closeExtraModal(); });
+
+    async function saveToDropbox() {
+        try {
+            const accessToken = await getDropboxAccessToken();
+            const dataToSave = { schedule: scheduleData, lastUpdated: new Date().toISOString() };
+            const jsonStr = JSON.stringify(dataToSave, null, 2);
+            const blob = new Blob([jsonStr], { type: "application/json" });
+            const fileData = await blob.arrayBuffer();
+            const response = await fetch("https://content.dropboxapi.com/2/files/upload", {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${accessToken}`,
+                    "Content-Type": "application/octet-stream",
+                    "Dropbox-API-Arg": JSON.stringify({ path: DROPBOX_PATH, mode: "overwrite", autorename: false, mute: false })
+                },
+                body: fileData
+            });
+            if (!response.ok) throw new Error(`Upload lỗi ${response.status}`);
+            showToast("💾 Lưu dữ liệu thành công!", "success");
+        } catch (err) {
+            console.error(err);
+            showToast("Lưu thất bại: " + err.message, "error");
+        }
+    }
+
+    async function loadFromDropbox() {
+        const loader = document.getElementById('loadingModal');
+        loader.style.display = 'flex';
+
+        try {
+            const accessToken = await getDropboxAccessToken();
+            const response = await fetch("https://content.dropboxapi.com/2/files/download", {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${accessToken}`,
+                    "Dropbox-API-Arg": JSON.stringify({ path: DROPBOX_PATH })
+                }
+            });
+
+            if (response.status === 409) {
+                showToast("Chưa có file lưu trữ.", "warning");
+                return;
+            }
+            if (!response.ok) throw new Error("Tải file lỗi");
+            
+            const fileJson = await response.json();
+            if (fileJson && fileJson.schedule) {
+                scheduleData = fileJson.schedule;
+                renderTable();
+                loadPatientsJson();
+                showToast("📥 Đã tải thành công!", "success");
+            }
+        } catch (err) {
+            console.warn(err);
+            showToast("Lỗi khi tải dữ liệu", "error");
+        } finally {
+            loader.style.display = 'none';
+        }
+    }
+
+    document.getElementById('listPatientBtn').addEventListener('click', () => {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const scheduledNames = new Set(
+            scheduleData.map(item => normalizePatientName(item.patientName)).filter(name => name !== "")
+        );
+
+        const pendingPatients = patientsData.filter(p => {
+            const name = normalizePatientName(p.fullName);
+            const discharge = p.dischargeDate ? new Date(p.dischargeDate) : null;
+            const isStillValid = !discharge || discharge >= today;
+            return isStillValid && !scheduledNames.has(name);
+        });
+
+        const tbody = document.getElementById('patientListBody');
+        const tableEl = tbody.parentElement;
+        const headerRow = tableEl.querySelector('thead');
+        
+        tbody.innerHTML = '';
+        
+        if (pendingPatients.length === 0) {
+            headerRow.style.display = 'none';
+            tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding: 20px; color: #067647; font-weight: bold;">Đã cập nhập tất cả bệnh nhân!</td></tr>`;
+        } else {
+            headerRow.style.display = 'table-header-group';
+            pendingPatients.forEach((p, idx) => {
+                const admission = new Date(p.admissionDate);
+                const discharge = p.dischargeDate ? new Date(p.dischargeDate) : new Date();
+                const days = Math.floor((discharge - admission) / (1000 * 60 * 60 * 24)) + 1;
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="text-align:center">${idx + 1}</td>
+                    <td style="padding: 8px; cursor: pointer; color: #2c6e9e; font-weight: bold;" title="Click để chọn tên này">
+                        ${p.fullName}
+                    </td>
+                    <td style="text-align:center">${p.age}</td>
+                    <td style="text-align:center">${p.room}</td>
+                    <td>${p.patientType}</td>
+                    <td>${formatDate(p.admissionDate)}</td>
+                    <td>${p.dischargeDate ? formatDate(p.dischargeDate) : "---"}</td>
+                    <td style="text-align:center; font-weight:bold">${days}</td>
+                `;
+                
+                tr.querySelector('td:nth-child(2)').onclick = () => {
+                    pendingPatientName = p.fullName;
+                    showToast(`Đã chọn: ${p.fullName}. Hãy click vào số STT để dán!`, "success");
+                    document.getElementById('patientListModal').classList.remove('active');
+                };
+                
+                tbody.appendChild(tr);
+            });
+        }
+        document.getElementById('patientListModal').classList.add('active');
+    });
+
+    document.getElementById('saveToDropboxBtn').addEventListener('click', () => {
+        requestPassword(saveToDropbox);
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', loadFromDropbox);
+    renderTable();
+    loadPatientsJson();
+    setTimeout(() => loadFromDropbox().catch(e => console.warn), 300);
+
+    document.addEventListener('keydown', async function(e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+            e.preventDefault();
+            requestPassword(saveToDropbox);
+        }
+    });
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'F5' || (e.ctrlKey && e.key === 'r')) {
+            e.preventDefault();
+            loadFromDropbox();
+        }
+    });
+
+    function formatDate(dateStr) {
+        if (!dateStr) return "";
+        const [year, month, day] = dateStr.split('-');
+        return `${day}/${month}/${year}`;
+    }
+
+    document.getElementById('toggleDesktopBtn').addEventListener('click', function() {
+        let viewport = document.querySelector('meta[name="viewport"]');
+        if (viewport) {
+            viewport.setAttribute('content', 'width=1200'); 
+        }
+    });
+// ================== XUẤT GIỜ TRỐNG ==================
+let ftDayType = '2-4-6';
+const FT_WINDOWS = [[420, 690], [810, 1020]]; // 07:00-11:30, 13:30-17:00
+const FT_MIN = 60;  // chỉ lấy khoảng trống >= 60 phút
+const FT_GAP = 5;   // chừa tối thiểu 5 phút sau/trước thủ thuật
+
+function ftEsc(s) {
+    return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+function ftTitleCase(s) {
+    return s.trim().toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase());
+}
+function ftMinToText(m) {
+    return Math.floor(m / 60) + ' giờ ' + String(m % 60).padStart(2, '0') + ' phút';
+}
+
+// Các khoảng bận của 1 dòng
+function ftGetBusy(row, dayType) {
+    const p = patientLatestMap.get(normalizePatientName(row.patientName));
+    const proc = p?.procedure || {};
+    const list = [];
+    const add = s => { const r = parseRange(s); if (r) list.push(r); };
+
+    if (!p || Number(proc.dienCham || 0) > 0) add(row.dienCham);
+    if (!p || Number(proc.chieuDen || 0) > 0) add(row.chieuDen);
+    if (!p || Number(proc.xoaBop || 0) > 0)   add(row.xoaBop);
+    add(row.giacHoi);
+    add(row.xoaBopVung);
+    // Thuỷ châm: chỉ trừ khi đúng loại ngày đang chọn
+    if (row.thuyCham && row.thuyCham.dayType === dayType) add(row.thuyCham.timeSlot);
+    return list.sort((a, b) => a.start - b.start);
+}
+
+// Trả về { sang: "9h10’-11h30’", chieu: "13h30’-17h00’" }
+function ftGetFree(row, dayType) {
+    const busy = ftGetBusy(row, dayType);
+    const result = [];
+    FT_WINDOWS.forEach(([ws, we]) => {
+        const res = [];
+        const push = (s, e) => {
+            s = Math.ceil(s / 5) * 5;   // làm tròn lên bội 5
+            e = Math.floor(e / 5) * 5;  // làm tròn xuống bội 5
+            if (e - s >= FT_MIN) res.push(ftMinToText(s) + ' đến ' + ftMinToText(e));
+        };
+        let cur = ws;
+        busy.filter(b => b.end > ws && b.start < we).forEach(b => {
+            if (b.start - FT_GAP > cur) push(cur, b.start - FT_GAP);
+            cur = Math.max(cur, b.end + FT_GAP);
+        });
+        if (we > cur) push(cur, we);
+        result.push(res.length ? res.join('<br>hoặc<br>') : 'Không được đi làm vào buổi này.');
+    });
+    return { sang: result[0], chieu: result[1] };
+}
+
+function ftCardHTML(row, withDash) {
+    const f = ftGetFree(row, ftDayType);
+    const pInfo = patientLatestMap.get(normalizePatientName(row.patientName));
+    const code = pInfo?.patientCode || '';
+    const d = withDash ? '- ' : '';
+    const NO = 'Không được đi làm vào buổi này.';
+    const body = v => v === NO ? v : 'Đi làm trong khoảng <br>' + v;
+       return `<div class="card">
+        ${withDash && code ? `<div class="code">Mã điều trị: ${ftEsc(code)}</div>` : ''}
+        <div class="t">THỜI GIAN ĐI LÀM <br>XÉT NGHIỆM, XQUANG</div>
+        <div>Tên: ${ftEsc(ftTitleCase(row.patientName))}</div><br>
+   
+              <div class="${withDash ? 'box' : ''}">${d}Buổi sáng: <br>${body(f.sang)}</div>
+        ${withDash ? '' : '<hr style="border: 0; height: 2px; background-color: #000000; margin: 10px 0; opacity: 1;">'}
+        <div class="${withDash ? 'box' : ''}">${d}Buổi chiều: <br>${body(f.chieu)}</div>
+		
+    </div>`;
+}
+
+function ftPrint(html) {
+    const old = document.getElementById('ftPrintFrame');
+    if (old) old.remove();
+    const fr = document.createElement('iframe');
+    fr.id = 'ftPrintFrame';
+    fr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
+    document.body.appendChild(fr);
+    const d = fr.contentWindow.document;
+    d.open(); d.write(html); d.close();
+    setTimeout(() => { fr.contentWindow.focus(); fr.contentWindow.print(); }, 300);
+}
+
+function ftPrintA4(rows) {
+    const css = `
+        @page { size: A4; margin: 8mm; }
+        body { margin: 0; font-family: 'Times New Roman', serif; }
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+        .card { border: 1px solid #000; padding: 2mm 2.5mm; height: 42mm; box-sizing: border-box;
+                font-size: 10pt; line-height: 1.35; overflow: hidden; break-inside: avoid; }
+        .t { text-align: center; font-weight: bold; font-size: 11pt; margin-bottom: 1mm; }`;
+    ftPrint(`<html><head><meta charset="utf-8"><style>${css}</style></head><body>
+        <div class="grid">${rows.map(r => ftCardHTML(r, false)).join('')}</div></body></html>`);
+}
+
+function ftPrintA5(row) {
+    const css = `
+        @page { size: A5 portrait; margin: 15mm; }
+        body { margin: 0; font-family: 'Times New Roman', serif; }
+        .card { font-size: 22pt; line-height: 1.5; }
+           .t { text-align: center; font-weight: bold; font-size: 18pt; margin-bottom: 1mm; }
+        .box { border: 2px solid #000; padding: 3mm 5mm; margin-bottom: 1mm; }
+        .code { text-align: left; font-size: 12pt; font-weight: bold; margin-bottom: 3mm; }`;
+    ftPrint(`<html><head><meta charset="utf-8"><style>${css}</style></head><body>
+        ${ftCardHTML(row, true)}</body></html>`);
+}
+
+function ftRenderList() {
+    const unchecked = new Set([...document.querySelectorAll('.ft-check:not(:checked)')].map(c => c.dataset.idx));
+    const tb = document.getElementById('freeTimeBody');
+    tb.innerHTML = '';
+    scheduleData.forEach((row, idx) => {
+        if (!row.patientName || !row.patientName.trim()) return;
+        const f = ftGetFree(row, ftDayType);
+        const tr = document.createElement('tr');
+        tr.style.borderBottom = '1px solid #e2e8f0';
+        tr.innerHTML = `
+            <td style="text-align:center"><input type="checkbox" class="ft-check" data-idx="${idx}" ${unchecked.has(String(idx)) ? '' : 'checked'}></td>
+            <td style="text-align:center">${idx + 1}</td>
+            <td style="padding:6px; font-weight:bold;">${ftEsc(row.patientName.trim())}</td>
+            <td style="padding:6px; font-size:13px;">Sáng: ${f.sang} &nbsp;|&nbsp; Chiều: ${f.chieu}</td>
+            <td style="text-align:center"><button class="btn-modal ft-a5" data-idx="${idx}" style="padding:4px 10px; background:#e2e8f0;" title="Xuất phiếu A5">🖨️</button></td>`;
+        tb.appendChild(tr);
+    });
+    ftSyncCheckAll();
+}
+
+function ftSyncCheckAll() {
+    const all = document.querySelectorAll('.ft-check');
+    document.getElementById('ftCheckAll').checked = all.length > 0 && [...all].every(c => c.checked);
+}
+
+function ftSetDay(day) {
+    ftDayType = day;
+    document.querySelectorAll('.ft-day').forEach(b => {
+        const on = b.dataset.day === day;
+        b.style.background = on ? '#2c6e9e' : '#e2e8f0';
+        b.style.color = on ? '#fff' : '#333';
+    });
+    ftRenderList();
+}
+
+document.getElementById('freeTimeBtn').addEventListener('click', () => {
+    document.getElementById('freeTimeBody').innerHTML = '';
+    ftSetDay(ftDayType);
+    document.getElementById('freeTimeModal').classList.add('active');
+});
+
+document.querySelectorAll('.ft-day').forEach(b => b.addEventListener('click', () => ftSetDay(b.dataset.day)));
+
+document.getElementById('ftCheckAll').addEventListener('change', e => {
+    document.querySelectorAll('.ft-check').forEach(c => c.checked = e.target.checked);
+});
+
+document.getElementById('freeTimeBody').addEventListener('click', e => {
+    if (e.target.classList.contains('ft-check')) ftSyncCheckAll();
+    const a5 = e.target.closest('.ft-a5');
+    if (a5) ftPrintA5(scheduleData[Number(a5.dataset.idx)]);
+});
+
+document.getElementById('ftExportA4Btn').addEventListener('click', () => {
+    const rows = [...document.querySelectorAll('.ft-check:checked')].map(c => scheduleData[Number(c.dataset.idx)]);
+    if (!rows.length) { showToast("Chưa chọn bệnh nhân nào!", "warning"); return; }
+    ftPrintA4(rows);
+});
+</script>
+
+<div id="loadingModal" class="loader-overlay">
+    <div class="loader-box">
+        <div class="spinner"></div>
+        <div style="font-weight: bold; color: #1e466e;">Đang tải dữ liệu...</div>
+    </div>
+</div>
+</body>
+</html>
