@@ -599,32 +599,32 @@
     document.getElementById('cancelPassBtn').onclick = () => passModal.classList.remove('active');
 
     const rawRowsData = [
-		{ dienCham: "08:00 - 08:25", may: "ĐA13", chieuDen: "08:06 - 08:21", den: "13", xoaBop: "09:31-10:01 (Khiêm)" },
-        { dienCham: "08:08 - 08:33", may: "ĐA14", chieuDen: "08:14 - 08:29", den: "14", xoaBop: "09:03-09:33 (Ngân)" },
-        { dienCham: "08:16 - 08:41", may: "ĐA15", chieuDen: "08:22 - 08:37", den: "3", xoaBop: "09:34-10:04 (Ngân)" },
-        { dienCham: "08:33 - 08:58", may: "ĐA16", chieuDen: "08:39 - 08:54", den: "13", xoaBop: "09:34-10:04 (Minh)" },
-        { dienCham: "08:41 - 09:06", may: "ĐA17", chieuDen: "08:47 - 09:02", den: "14", xoaBop: "10:05-10:35 (Ngân)" },
-        { dienCham: "08:58 - 09:23", may: "ĐA18", chieuDen: "09:04 - 09:19", den: "3", xoaBop: "10:05-10:35 (Minh)" },
-        { dienCham: "09:06 - 09:31", may: "ĐA13", chieuDen: "09:12 - 09:27", den: "13", xoaBop: "10:02-10:32 (Khiêm)" },
-        { dienCham: "09:24 - 09:49", may: "ĐA14", chieuDen: "09:30 - 09:45", den: "14", xoaBop: "08:32-09:02 (Minh)" },
-        { dienCham: "09:32 - 09:57", may: "ĐA15", chieuDen: "09:38 - 09:53", den: "3", xoaBop: "10:33-11:03 (Khiêm)" },
-        { dienCham: "09:40 - 10:05", may: "ĐA16", chieuDen: "09:46 - 10:01", den: "13", xoaBop: "10:36-11:06 (Minh)" },
-        { dienCham: "09:48 - 10:13", may: "ĐA17", chieuDen: "09:54 - 10:09", den: "14", xoaBop: "10:36-11:06 (Ngân)" },
-        { dienCham: "10:05 - 10:30", may: "ĐA18", chieuDen: "10:11 - 10:26", den: "3", xoaBop: "09:03-09:33 (Minh)" },
-        { dienCham: "10:13 - 10:38", may: "ĐA13", chieuDen: "10:19 - 10:34", den: "13", xoaBop: "07:30-08:00 (Minh)" },
-        { dienCham: "10:30 - 10:55", may: "ĐA14", chieuDen: "10:36 - 10:51", den: "14", xoaBop: "08:01-08:31 (Ngân)" },
-        { dienCham: "10:38 - 11:03", may: "ĐA15", chieuDen: "10:44 - 10:59", den: "3", xoaBop: "08:32-09:02 (Ngân)" },
-        { dienCham: "10:55 - 11:20", may: "ĐA16", chieuDen: "11:01 - 10:16", den: "13", xoaBop: "07:30-08:00 (Ngân)" },
-        { dienCham: "11:03 - 10:28", may: "ĐA17", chieuDen: "11:09 - 10:43", den: "14", xoaBop: "08:01-08:31 (Minh)" },
-        { dienCham: "15:00 - 15:25", may: "ĐA18", chieuDen: "15:06 - 15:21", den: "3", xoaBop: "13:30-14:00 (Ngân)" },
-        { dienCham: "15:08 - 15:33", may: "ĐA13", chieuDen: "15:14 - 15:29", den: "13", xoaBop: "13:30-14:00 (Minh)" },
-        { dienCham: "15:16 – 15:41", may: "ĐA14", chieuDen: "15:22 - 15:37", den: "14", xoaBop: "14:01-14:31 (Minh)" },
-        { dienCham: "15:33-15:58", may: "ĐA15", chieuDen: "15:39-15:54", den: "3", xoaBop: "14:01-14:31 (Ngân)" },
-        { dienCham: "15:41:16:06", may: "ĐA16", chieuDen: "15:47:16:02", den: "13", xoaBop: "14:32-15:02 (Minh)" },
-        { dienCham: "15:58-16:23", may: "ĐA17", chieuDen: "16:04-16:19", den: "14", xoaBop: "15:03-15:33 (Minh)" },
-        { dienCham: "16:06-16:31", may: "ĐA18", chieuDen: "16:12-16:27", den: "3", xoaBop: "15:03-15:33 (Ngân)" },
-        { dienCham: "16:14-16:39", may: "ĐA13", chieuDen: "16:20-16:35", den: "13", xoaBop: "15:34-16:04 (Minh)" },
-        { dienCham: "16:31-16:56", may: "ĐA14", chieuDen: "16:37-16:52", den: "14", xoaBop: "15:34-16:04 (Ngân)" }
+	{ dienCham: "08:00 - 08:25", may: "ĐA13", chieuDen: "08:06 - 08:21", den: "13", xoaBop: "09:31-10:01 (Khiêm)" },
+	{ dienCham: "08:08 - 08:33", may: "ĐA14", chieuDen: "08:14 - 08:29", den: "14", xoaBop: "09:03-09:33 (Ngân)" },
+	{ dienCham: "08:16 - 08:41", may: "ĐA15", chieuDen: "08:22 - 08:37", den: "3", xoaBop: "09:34-10:04 (Ngân)" },
+	{ dienCham: "08:32 - 08:57", may: "ĐA16", chieuDen: "08:38 - 08:53", den: "13", xoaBop: "09:34-10:04 (Minh)" },
+	{ dienCham: "08:40 - 09:05", may: "ĐA17", chieuDen: "08:46 - 09:01", den: "14", xoaBop: "10:05-10:35 (Ngân)" },
+	{ dienCham: "08:58 - 09:23", may: "ĐA18", chieuDen: "09:04 - 09:19", den: "3", xoaBop: "10:05-10:35 (Minh)" },
+	{ dienCham: "09:06 - 09:31", may: "ĐA13", chieuDen: "09:12 - 09:27", den: "13", xoaBop: "10:02-10:32 (Khiêm)" },
+	{ dienCham: "09:24 - 09:49", may: "ĐA14", chieuDen: "09:30 - 09:45", den: "14", xoaBop: "08:32-09:02 (Minh)" },
+	{ dienCham: "09:32 - 09:57", may: "ĐA15", chieuDen: "09:38 - 09:53", den: "3", xoaBop: "10:33-11:03 (Khiêm)" },
+	{ dienCham: "09:40 - 10:05", may: "ĐA16", chieuDen: "09:46 - 10:01", den: "13", xoaBop: "10:36-11:06 (Minh)" },
+	{ dienCham: "09:48 - 10:13", may: "ĐA17", chieuDen: "09:54 - 10:09", den: "14", xoaBop: "10:36-11:06 (Ngân)" },
+	{ dienCham: "10:04 - 10:29", may: "ĐA18", chieuDen: "10:10 - 10:25", den: "3", xoaBop: "09:03-09:33 (Minh)" },
+	{ dienCham: "10:12 - 10:37", may: "ĐA13", chieuDen: "10:18 - 10:33", den: "13", xoaBop: "07:30-08:00 (Minh)" },
+	{ dienCham: "10:30 - 10:55", may: "ĐA14", chieuDen: "10:36 - 10:51", den: "14", xoaBop: "08:01-08:31 (Ngân)" },
+	{ dienCham: "10:38 - 11:03", may: "ĐA15", chieuDen: "10:44 - 10:59", den: "3", xoaBop: "08:32-09:02 (Ngân)" },
+	{ dienCham: "10:54 - 11:19", may: "ĐA16", chieuDen: "11:00 - 11:15", den: "13", xoaBop: "07:30-08:00 (Ngân)" },
+	{ dienCham: "11:02 - 11:27", may: "ĐA17", chieuDen: "11:08 - 11:23", den: "14", xoaBop: "08:01-08:31 (Minh)" },
+	{ dienCham: "15:00 - 15:25", may: "ĐA18", chieuDen: "15:06 - 15:21", den: "3", xoaBop: "13:30-14:00 (Ngân)" },
+	{ dienCham: "15:08 - 15:33", may: "ĐA13", chieuDen: "15:14 - 15:29", den: "13", xoaBop: "13:30-14:00 (Minh)" },
+	{ dienCham: "15:16 - 15:41", may: "ĐA14", chieuDen: "15:22 - 15:37", den: "14", xoaBop: "14:01-14:31 (Minh)" },
+	{ dienCham: "15:32 - 15:57", may: "ĐA15", chieuDen: "15:38 - 15:53", den: "3", xoaBop: "14:01-14:31 (Ngân)" },
+	{ dienCham: "15:40 - 16:05", may: "ĐA16", chieuDen: "15:46 - 16:01", den: "13", xoaBop: "14:32-15:02 (Minh)" },
+	{ dienCham: "15:56 - 16:21", may: "ĐA17", chieuDen: "16:02 - 16:17", den: "14", xoaBop: "15:03-15:33 (Minh)" },
+	{ dienCham: "16:04 - 16:29", may: "ĐA18", chieuDen: "16:10 - 16:25", den: "3", xoaBop: "15:03-15:33 (Ngân)" },
+	{ dienCham: "16:12 - 16:37", may: "ĐA13", chieuDen: "16:18 - 16:33", den: "13", xoaBop: "15:34-16:04 (Minh)" },
+	{ dienCham: "16:30 - 16:55", may: "ĐA14", chieuDen: "16:36 - 16:51", den: "14", xoaBop: "15:34-16:04 (Ngân)" }
     ];
 
     let scheduleData = [];
@@ -1008,9 +1008,9 @@
 
     // ================= GIÁC HƠI & XOA BÓP VÙNG =================
     const GIAC_HOI_SLOTS = [
-        "11:11-11:26 (Châu)","11:04-11:19 (Khiêm)", "11:07-11:22 (Minh)", "11:07-11:22 (Ngân)", "11:10-11:25 (Khiêm)",
+        "11:10-11:25 (Châu)","11:04-11:19 (Khiêm)", "11:07-11:22 (Minh)", "11:07-11:22 (Ngân)", "11:10-11:25 (Khiêm)",
 		
-		"16:39-16:54 (Châu)", "16:45-17:00 (Châu)", 
+		"16:38-16:53 (Châu)", "16:44-16:59 (Châu)", 
         "15:01-15:16 (Khiêm)", "15:07-15:22 (Khiêm)", "15:13-15:28 (Khiêm)", "15:19-15:34 (Khiêm)",
         "15:25-15:40 (Khiêm)", "15:31-15:46 (Khiêm)", "15:37-15:52 (Khiêm)","15:43-15:58 (Khiêm)","15:49-15:58 (Khiêm)","15:55-16:10 (Khiêm)",
 	"16:01-16:16 (Khiêm)","16:07-16:22 (Khiêm)","16:13-16:28 (Khiêm)","16:19-16:34 (Khiêm)","16:25-16:40 (Khiêm)","16:31-16:46 (Khiêm)","16:37-16:52 (Khiêm)","16:43-16:58 (Khiêm)",
@@ -1020,7 +1020,7 @@
 	"16:16-16:31 (Minh)","16:22-16:37 (Minh)","16:28-16:43 (Minh)","16:34-16:49 (Minh)","16:40-16:55 (Minh)",
     ];
     const XOA_BOP_VUNG_SLOTS = [
-        "11:11-11:26 (Châu)", "11:04-11:19 (Khiêm)","11:07-11:22 (Minh)", "11:07-11:22 (Ngân)","16:39-16:54 (Châu)",
+        "11:10-11:25 (Châu)", "11:04-11:19 (Khiêm)","11:07-11:22 (Minh)", "11:07-11:22 (Ngân)","16:38-16:53 (Châu)",
 		 "15:01-15:16 (Khiêm)", "15:07-15:22 (Khiêm)", "15:13-15:28 (Khiêm)", "15:19-15:34 (Khiêm)",
         "15:25-15:40 (Khiêm)", "15:31-15:46 (Khiêm)", "15:37-15:52 (Khiêm)","15:43-15:58 (Khiêm)","15:49-15:58 (Khiêm)","15:55-16:10 (Khiêm)",
 	"16:01-16:16 (Khiêm)","16:07-16:22 (Khiêm)","16:13-16:28 (Khiêm)","16:19-16:34 (Khiêm)","16:25-16:40 (Khiêm)","16:31-16:46 (Khiêm)","16:37-16:52 (Khiêm)","16:43-16:58 (Khiêm)",
