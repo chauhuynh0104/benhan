@@ -386,6 +386,7 @@
 	
         <button class="btn" id="listPatientBtn" style="background: #e67e22; color: white;">📋 DS Bệnh chờ</button>
 		<button class="btn" id="freeTimeBtn" style="background:#8e44ad;color:white;">🕐 Xuất giờ trống</button>
+<button class="btn" id="swapDayBtn" style="background:#16a085;color:white;">🔄 Đảo thứ thuỷ châm</button>
         <button class="btn btn-primary" id="refreshBtn">🔄 Tải lại dữ liệu</button>
         <button class="btn btn-save" id="saveToDropboxBtn">💾 Lưu toàn bộ dữ liệu</button>
     </div>
@@ -519,6 +520,28 @@
         <div class="modal-footer">
             <button class="btn-modal btn-cancel" onclick="document.getElementById('freeTimeModal').classList.remove('active')">Đóng</button>
             <button class="btn-modal btn-confirm" id="ftExportA4Btn">🖨️ Xuất A4 (PDF / In)</button>
+        </div>
+    </div>
+</div>
+<div id="swapDayModal" class="modal-overlay">
+    <div class="modal-container" style="width: 1000px; max-width: 96%;">
+       
+       <div class="modal-body" style="overflow:auto; max-height:110vh; padding:10px 16px;">
+            <div style="display:grid; grid-template-columns: 1fr 60px 1fr; gap:10px; align-items:center;">
+                <div>
+                
+                    <div id="swapBefore"></div>
+                </div>
+                <div style="font-size:40px; text-align:center;">➡️</div>
+                <div>
+                   
+                    <div id="swapAfter"></div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-modal btn-cancel" onclick="document.getElementById('swapDayModal').classList.remove('active')">Đóng</button>
+            <button class="btn-modal btn-confirm" id="swapConfirmBtn">✅ Xác nhận đảo</button>
         </div>
     </div>
 </div>
@@ -1511,7 +1534,54 @@ document.getElementById('freeTimeBody').addEventListener('click', e => {
 document.getElementById('ftExportA4Btn').addEventListener('click', () => {
     const rows = [...document.querySelectorAll('.ft-check:checked')].map(c => scheduleData[Number(c.dataset.idx)]);
     if (!rows.length) { showToast("Chưa chọn bệnh nhân nào!", "warning"); return; }
-    ftPrintA4(rows);
+      ftPrintA4(rows);
+});
+
+// ================== ĐẢO THỨ THUỶ CHÂM ==================
+function swapGetGroups() {
+    const g = { '2-4-6': [], '3-5': [] };
+    scheduleData.forEach(row => {
+        if (row.thuyCham && g[row.thuyCham.dayType]) {
+            g[row.thuyCham.dayType].push({
+                name: (row.patientName || '').trim() || '(chưa có tên)',
+                slot: row.thuyCham.timeSlot
+            });
+        }
+    });
+    const st = s => (parseRange(s) || { start: 0 }).start;
+    Object.values(g).forEach(a => a.sort((x, y) => st(x.slot) - st(y.slot)));
+    return g;
+}
+
+function swapBox(label, items, color) {
+    const rows = items.length
+        ? items.map(i => `<div style="padding:4px 0; border-bottom:1px dashed #cbd5e1;">${ftEsc(i.name)} <span style="color:#64748b;">| ${ftEsc(i.slot)}</span></div>`).join('')
+        : '<i style="color:#94a3b8;">Không có</i>';
+    return `<div style="border:2px solid #1e466e; border-radius:12px; overflow:hidden; margin-bottom:12px;">
+        <div style="background:${color}; color:#fff; font-weight:bold; text-align:center; padding:8px;">Thứ ${label} (${items.length})</div>
+        <div style="padding:8px 12px; min-height:60px;">${rows}</div>
+    </div>`;
+}
+
+document.getElementById('swapDayBtn').addEventListener('click', () => {
+    const g = swapGetGroups();
+    document.getElementById('swapBefore').innerHTML =
+        swapBox('2-4-6', g['2-4-6'], '#2c6e9e') + swapBox('3-5', g['3-5'], '#8e44ad');
+    // sau khi đảo: người 2-4-6 sang 3-5 (ô trên), người 3-5 sang 2-4-6 (ô dưới)
+    document.getElementById('swapAfter').innerHTML =
+        swapBox('3-5', g['2-4-6'], '#8e44ad') + swapBox('2-4-6', g['3-5'], '#2c6e9e');
+    document.getElementById('swapDayModal').classList.add('active');
+});
+
+document.getElementById('swapConfirmBtn').addEventListener('click', () => {
+    scheduleData.forEach(row => {
+        if (!row.thuyCham) return;
+        if (row.thuyCham.dayType === '2-4-6') row.thuyCham.dayType = '3-5';
+        else if (row.thuyCham.dayType === '3-5') row.thuyCham.dayType = '2-4-6';
+    });
+    renderTable();
+    document.getElementById('swapDayModal').classList.remove('active');
+    showToast("Đã đảo thứ thuỷ châm. Nhớ bấm Lưu toàn bộ dữ liệu.", "success");
 });
 </script>
 
