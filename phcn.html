@@ -261,7 +261,7 @@ function parseAndProcess(html, isRawMode, filterDisease) {
                     if (isWeekend(dateStr)) {
                         const [d, m, y] = dateStr.split('/');
                         const dateObj = new Date(y, m - 1, d);
-                        newText = (dateObj.getDay() === 6) ? "Thứ bảy." : "Chủ nhật.";
+                       newText = (dateObj.getDay() === 6) ? "Thứ 7." : "Chủ nhật.";
                         previousCorePain = ""; 
                     } else {
                         let baseStatus = "";
@@ -272,13 +272,18 @@ function parseAndProcess(html, isRawMode, filterDisease) {
                             baseStatus = "Tỉnh, tiếp xúc tốt";
                             
                             // Lấy nội dung triệu chứng đau từ NGÀY THỨ 2 (matches[1])
-                            if (matches.length > 1) {
-                                const nextStart = matches[1].index;
-                                const nextEnd = matches[2] ? matches[2].index : html.length;
-                                const nextBlock = html.substring(nextStart, nextEnd);
-                                const nextRawLines = getRawLinesFromBlock(nextBlock);
-                                matchedLines = extractMatchedLines(nextRawLines, filterDisease);
-                            }
+                          for (let k = 1; k < matches.length; k++) {
+    const kDate = matches[k][1];
+    const kStart = matches[k].index;
+    const kEnd = matches[k + 1] ? matches[k + 1].index : html.length;
+    const kLines = getRawLinesFromBlock(html.substring(kStart, kEnd));
+
+    const isHoliday = kLines.some(l => /nghỉ lễ/i.test(l));
+    if (isWeekend(kDate) || isHoliday) continue; // bỏ qua T7, CN, Nghỉ lễ
+
+    matchedLines = extractMatchedLines(kLines, filterDisease);
+    break; // lấy được ngày hợp lệ đầu tiên thì dừng
+}
                         } else {
                             baseStatus = (i % 2 === 0) ? "Tỉnh, tiếp xúc tốt" : "Tỉnh, tiếp xúc tốt. Sinh hiệu ổn";
                             matchedLines = extractMatchedLines(rawLines, filterDisease);
