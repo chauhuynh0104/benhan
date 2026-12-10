@@ -203,6 +203,19 @@ function parseAndProcess(html, isRawMode, filterDisease) {
         let results = [];
         let previousCorePain = ""; 
 
+        // Lấy khối HTML của ngày thứ idx
+        function getBlock(idx) {
+            const s = matches[idx].index;
+            const e = matches[idx + 1] ? matches[idx + 1].index : html.length;
+            return html.substring(s, e);
+        }
+
+        // Ngày nghỉ: nội dung chỉ là Nghỉ lễ / Nghỉ tết / Nghỉ bù lễ / Thứ bảy / Chủ nhật
+        function isRestDay(lines) {
+            const t = lines.join(" ").replace(/Khám\s*:\s*/gi, "").trim();
+            return /^(Nghỉ lễ|Nghỉ tết|Nghỉ bù lễ|Thứ bảy|Chủ nhật)\.?$/i.test(t);
+        } 
+
         // Hàm hỗ trợ trích xuất triệu chứng đau từ danh sách dòng text gốc
         function extractMatchedLines(lines, diseaseFilter) {
             let matched = [];
@@ -258,11 +271,9 @@ function parseAndProcess(html, isRawMode, filterDisease) {
                     newText = cleanAndFormatText(rawLines);
                 } 
                 else {
-                    if (isWeekend(dateStr)) {
-                        const [d, m, y] = dateStr.split('/');
-                        const dateObj = new Date(y, m - 1, d);
-                       newText = (dateObj.getDay() === 6) ? "Thứ 7." : "Chủ nhật.";
-                        previousCorePain = ""; 
+                               if (isRestDay(rawLines)) {
+                        newText = cleanAndFormatText(rawLines);
+                        previousCorePain = "";
                     } else {
                         let baseStatus = "";
                         let matchedLines = [];
@@ -272,18 +283,11 @@ function parseAndProcess(html, isRawMode, filterDisease) {
                             baseStatus = "Tỉnh, tiếp xúc tốt";
                             
                             // Lấy nội dung triệu chứng đau từ NGÀY THỨ 2 (matches[1])
-                          for (let k = 1; k < matches.length; k++) {
-    const kDate = matches[k][1];
-    const kStart = matches[k].index;
-    const kEnd = matches[k + 1] ? matches[k + 1].index : html.length;
-    const kLines = getRawLinesFromBlock(html.substring(kStart, kEnd));
-
-    const isHoliday = kLines.some(l => /nghỉ lễ/i.test(l));
-    if (isWeekend(kDate) || isHoliday) continue; // bỏ qua T7, CN, Nghỉ lễ
-
-    matchedLines = extractMatchedLines(kLines, filterDisease);
-    break; // lấy được ngày hợp lệ đầu tiên thì dừng
-}
+                                                      let j = 1;
+                            while (j < matches.length && isRestDay(getRawLinesFromBlock(getBlock(j)))) j++;
+                            if (j < matches.length) {
+                                matchedLines = extractMatchedLines(getRawLinesFromBlock(getBlock(j)), filterDisease);
+                            }
                         } else {
                             baseStatus = (i % 2 === 0) ? "Tỉnh, tiếp xúc tốt" : "Tỉnh, tiếp xúc tốt. Sinh hiệu ổn";
                             matchedLines = extractMatchedLines(rawLines, filterDisease);
