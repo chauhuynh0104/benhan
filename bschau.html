@@ -2469,22 +2469,22 @@ document.getElementById('patientListContainer').addEventListener('click', functi
         }
     }
 });
-// Danh sách các khung giờ cố định
+// Danh sách các khung giờ cố định (giờ bắt đầu - giờ kết thúc)
 const TIME_SLOTS = [
-    "08:24", "08:49", "09:14", "09:56", "10:20", 
-    "10:46", "15:24", "15:48", "16:20"
+    { start: "08:24", end: "08:31" },
+    { start: "08:49", end: "08:57" },
+    { start: "09:14", end: "09:23" },
+    { start: "09:56", end: "10:03" },
+    { start: "10:20", end: "10:29" },
+    { start: "10:46", end: "10:53" },
+    { start: "15:24", end: "15:31" },
+    { start: "15:48", end: "15:55" },
+    { start: "16:20", end: "16:29" }
 ];
 
-// Hàm lấy text hiển thị khung giờ (ví dụ: 08:21 -> 08:26)
-function getTimeRangeText(startTimeStr) {
-    const [h, m] = startTimeStr.split(':').map(Number);
-    const startDate = new Date();
-    startDate.setHours(h, m, 0);
-    
-    const endDate = new Date(startDate.getTime() + 5 * 60000); // +5 phút
-    const endStr = `${endDate.getHours().toString().padStart(2, '0')}:${endDate.getMinutes().toString().padStart(2, '0')}`;
-    
-    return `${startTimeStr} -> ${endStr}`;
+// Hàm lấy text hiển thị khung giờ (ví dụ: 08:24 -> 08:31)
+function getTimeRangeText(slot) {
+    return `${slot.start} -> ${slot.end}`;
 }
 
 // Hàm mở và xử lý Popup
@@ -2550,10 +2550,10 @@ function renderEmrPopupContent() {
     let foundNextSlot = false;
 
     for (let i = 0; i < TIME_SLOTS.length; i++) {
-        const slotStart = TIME_SLOTS[i];
-        const [h, m] = slotStart.split(':').map(Number);
-        const slotStartVal = h * 60 + m;
-        const slotEndVal = slotStartVal + 5;
+              const slot = TIME_SLOTS[i];
+        const slotStart = slot.start;
+        const [eh, em] = slot.end.split(':').map(Number);
+        const slotEndVal = eh * 60 + em;
 
         // Tìm bệnh nhân khớp giờ
         const patient = todayPatients.find(p => p.admissionTime === slotStart);
@@ -2574,7 +2574,7 @@ function renderEmrPopupContent() {
             <tr class="${rowClass}">
                 <td>${i + 1}</td>
                 <td>${patientName || '<span style="color: #ccc; font-style: italic;">Trống</span>'}</td>
-                <td>${getTimeRangeText(slotStart)}</td>
+                <td>${getTimeRangeText(slot)}</td>
             </tr>
         `;
     }
