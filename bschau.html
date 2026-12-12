@@ -400,7 +400,7 @@ footer { text-align: center; padding: 20px; color: var(--light-text); font-size:
     <!-- Modal thêm/sửa bệnh nhân -->
     <div id="patientModal" class="overlay hidden">
         <div class="modal">
-            <div class="modal-header" id="modalTitle">Thêm bệnh nhân mới<button class="close-btn" id="closeModalBtn">×</button></div>
+            <div class="modal-header" id="modalTitle"style="display:none;">Thêm bệnh nhân mới<button class="close-btn" id="closeModalBtn">×</button></div>
             <div class="modal-content">
                 <form id="patientForm">
                     <div class="patient-form">
@@ -1716,6 +1716,13 @@ async function initApp() {
 
 isDataLoaded = true;
 
+// Nếu modal "Thêm bệnh nhân mới" đã mở trước khi tải xong → cập nhật lại giờ khám
+const addModal = document.getElementById('patientModal');
+const examInput = document.getElementById('examinationTime');
+if (addModal && !addModal.classList.contains('hidden') && examInput.value === '07:00') {
+    examInput.value = getFreeExamTime();
+}
+
 renderPatientList();
 renderStatsTable();
 updateNotifications();
@@ -2464,8 +2471,8 @@ document.getElementById('patientListContainer').addEventListener('click', functi
 });
 // Danh sách các khung giờ cố định
 const TIME_SLOTS = [
-    "08:21", "08:48", "09:15", "09:42", "10:09", 
-    "10:36", "11:03", "15:21", "15:48", "16:15"
+    "08:24", "08:49", "09:14", "09:56", "10:20", 
+    "10:46", "15:24", "15:48", "16:20"
 ];
 
 // Hàm lấy text hiển thị khung giờ (ví dụ: 08:21 -> 08:26)
