@@ -3827,15 +3827,31 @@ document.getElementById(
         );
     });
 };
-document.getElementById('toggleDesktopBtn').addEventListener('click', function() {
-    // Tìm thẻ meta viewport
-    let viewport = document.querySelector('meta[name="viewport"]');
 
-    // Nếu tìm thấy, thay đổi content để ép trình duyệt hiển thị toàn bộ nội dung máy tính
+document.getElementById('toggleDesktopBtn').addEventListener('click', function() {
+    const viewport = document.querySelector('meta[name="viewport"]');
+
     if (viewport) {
-        viewport.setAttribute('content', 'width=1200'); 
+        // Chiều rộng giao diện máy tính
+        const desktopWidth = 1200;
+
+        // Tính tỷ lệ thu nhỏ vừa khít màn hình
+        const scale = Math.min(1, window.screen.width / desktopWidth);
+
+        // Ép trang web thu nhỏ tối đa để vừa màn hình
+        viewport.setAttribute(
+            'content',
+            `width=${desktopWidth}, initial-scale=${scale}, minimum-scale=${scale}, maximum-scale=5, user-scalable=yes`
+        );
+
+        // Đưa trang về góc trên bên trái
+        window.scrollTo(0, 0);
+
+        // Cập nhật lại kích thước hiển thị
+        window.dispatchEvent(new Event('resize'));
     }
 });
+
 </script>
 <div id="labModal" class="overlay hidden">
   <div class="modal" style="max-width:500px">
