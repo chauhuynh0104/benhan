@@ -1043,9 +1043,9 @@
         "15:01-15:16 (Khiêm)", "15:07-15:22 (Khiêm)", "15:13-15:28 (Khiêm)", "15:19-15:34 (Khiêm)",
         "15:25-15:40 (Khiêm)", "15:31-15:46 (Khiêm)", "15:37-15:52 (Khiêm)","15:43-15:58 (Khiêm)","15:49-15:58 (Khiêm)","15:55-16:10 (Khiêm)",
 	"16:01-16:16 (Khiêm)","16:07-16:22 (Khiêm)","16:13-16:28 (Khiêm)","16:19-16:34 (Khiêm)","16:25-16:40 (Khiêm)","16:31-16:46 (Khiêm)","16:37-16:52 (Khiêm)","16:43-16:58 (Khiêm)",
-        "15:34-15:49 (Ngân)","15:40-15:55 (Ngân)","15:46-16:01 (Ngân)","15:52-16:07 (Ngân)","15:58-16:13 (Ngân)","16:04-16:19 (Ngân)","16:10-16:25 (Ngân)",
+     "16:10-16:25 (Ngân)",
 	"16:16-16:31 (Ngân)","16:22-16:37 (Ngân)","16:28-16:43 (Ngân)","16:34-16:49 (Ngân)","16:40-16:55 (Ngân)",      
-	"15:34-15:49 (Minh)","15:40-15:55 (Minh)","15:46-16:01 (Minh)","15:52-16:07 (Minh)","15:58-16:13 (Minh)","16:04-16:19 (Minh)","16:10-16:25 (Minh)",
+	"16:10-16:25 (Minh)",
 	"16:16-16:31 (Minh)","16:22-16:37 (Minh)","16:28-16:43 (Minh)","16:34-16:49 (Minh)","16:40-16:55 (Minh)",
     ];
     const XOA_BOP_VUNG_SLOTS = [
@@ -1057,9 +1057,9 @@
 "16:05-16:20 (Khiêm)",
 "16:21-16:36 (Khiêm)",
 "16:37-16:52 (Khiêm)",
-  "15:34-15:49 (Minh)","15:50-16:05 (Minh)",
+ 
 "16:06-16:21 (Minh)","16:22-16:37 (Minh)", "16:38-16:53 (Minh)",
-      "15:34-15:49 (Ngân)","15:50-16:05 (Ngân)",
+     
 "16:06-16:21 (Ngân)","16:22-16:37 (Ngân)", "16:38-16:53 (Ngân)",
 
 
@@ -1142,7 +1142,22 @@
         return null;
     }
 
-
+    // Máy ngâm chân của dòng này đã được dòng khác dùng trong khoảng giờ giao nhau?
+    function getMachineConflict(slot) {
+        if (extraField !== 'ngamChan') return null;
+        const may = scheduleData[extraRowIndex].mayNgamChan;
+        const i = scheduleData.findIndex((r, idx) =>
+            idx !== extraRowIndex &&
+            r.mayNgamChan === may &&
+            r.ngamChan &&
+            isOverlapping(slot, r.ngamChan));
+        if (i === -1) return null;
+        return {
+            may,
+            range: scheduleData[i].ngamChan,
+            patient: scheduleData[i].patientName || ("dòng " + (i + 1))
+        };
+    }
     function openExtraModal(rowIdx, field) {
         extraRowIndex = rowIdx;
         extraField = field;
@@ -1170,13 +1185,19 @@
             slotDiv.className = 'time-option';
                        const conflict = busy.find(b => isOverlapping(slot, b.range));
             const staffConflict = getStaffConflict(slot);
-
+            const machineConflict = getMachineConflict(slot);
             if (taken.has(slot)) {
                 slotDiv.classList.add('disabled');
                 slotDiv.innerText = slot + " (đã đặt)";
                       } else if (conflict) {
                 slotDiv.classList.add('disabled');
                 slotDiv.innerText = slot + " (trùng " + conflict.label + ")";
+				
+				            } else if (machineConflict) {
+                slotDiv.classList.add('disabled');
+                slotDiv.innerText = slot + " (trùng máy " + machineConflict.may + ": " + machineConflict.range + ")";
+				
+				
             } else if (staffConflict) {
                 slotDiv.classList.add('disabled');
                 slotDiv.innerText = slot + " (trùng " + staffConflict.label + " " + staffConflict.range + ")";
@@ -1214,6 +1235,12 @@
             showToast("Người làm bị trùng giờ " + staffConflict.label + " (" + staffConflict.range + ") của " + staffConflict.patient + ", vui lòng chọn giờ khác!", "error");
             return;
         }
+		        const machineConflict = getMachineConflict(extraSelectedSlot);
+        if (machineConflict) {
+            showToast("Máy ngâm chân " + machineConflict.may + " đang dùng " + machineConflict.range + " cho " + machineConflict.patient + ", vui lòng chọn giờ khác!", "error");
+            return;
+        }
+		
         const name = scheduleData[extraRowIndex].patientName || "bệnh nhân";
         scheduleData[extraRowIndex][extraField] = extraSelectedSlot;
         renderTable();
