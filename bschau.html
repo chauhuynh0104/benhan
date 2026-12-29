@@ -1155,7 +1155,7 @@ function renderPatientList() {
         .sort((a, b) => Number(a) - Number(b))
         .forEach(room => {
 
-            html += `<div class="patient-room-group"><h3>Phòng ${room}</h3>`;
+                    html += `<div class="patient-room-group"><h3>Phòng ${room}  (${rooms[room].length})</h3>`;
 
             rooms[room].forEach(p => {
                 const discharged = isDischarged(p);
