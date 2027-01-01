@@ -397,6 +397,7 @@ if (
     hasText(d.content, "Thứ 7") || 
     hasText(d.content, "Chủ nhật") || 
 	    hasText(d.content, "Nghỉ lễ") || 
+			    hasText(d.content, "Tết Dương lịch") || 
     hasText(d.content, "Nghỉ b&ugrave; lễ")
 ) return;
             if (d.content.includes(t.key)) mustHave = true;
@@ -524,8 +525,10 @@ if (
     // Các thuốc chỉ hiển thị ngày đầu - ngày cuối + kiểm tra thiếu
     const rangeDisplayItems = ["Amlodipine 5 mg Cap", "Mimosa", "Kamelox 15", "Giác hơi", "Khang Minh thanh huyết", "Agilosart", "Magnesi-B6", "Tadimax", "Cồn xoa b&oacute;p Jamda","Reumokam", "Tuần ho&agrave;n n&atilde;o Th&aacute;i Dương", "Piracetam"];
     // Thuốc liệt kê từng ngày, không kiểm tra thiếu
-    const listEachDayItems = ["Dubemin injection"];
-
+ const listEachDayItems = ["Dubemin injection", "thuốc YHCT bộ phận"];
+const displayLabels = {
+    "thuốc YHCT bộ phận": "Ngâm thuốc YHCT bộ phận"
+};
     const allTrackedItems = [...rangeDisplayItems, ...listEachDayItems];
     const used = {};
 	const qtys = {}; // Khai báo đối tượng lưu số lượng
@@ -601,15 +604,18 @@ let patientInfoHTML = `
             }
         }
 
-        reportTable += `
-        <tr class="hang">
-            <td><strong>${t}</strong></td>
-            <td>${datesHTML}</td>
-			<td style="text-align:center; font-weight:bold; color:#2563eb;">
-        ${qtys[t] > 0 ? qtys[t] : "-"}
+const label = displayLabels[t] || t;
+const qty = (t === "thuốc YHCT bộ phận") ? used[t].length : qtys[t];
+
+reportTable += `
+<tr class="hang">
+    <td><strong>${label}</strong></td>
+    <td>${datesHTML}</td>
+    <td style="text-align:center; font-weight:bold; color:#2563eb;">
+        ${qty > 0 ? qty : "-"}
     </td>
-            <td>${missingHTML}</td>
-        </tr>`;
+    <td>${missingHTML}</td>
+</tr>`;
     });
     reportTable += `</tbody></table>`;
 
