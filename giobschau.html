@@ -795,7 +795,7 @@
         let r1 = parseRange(rangeStr1);
         let r2 = parseRange(rangeStr2);
         if (!r1 || !r2) return false;
-        return (r1.start < r2.end && r1.end > r2.start);
+       return (r1.start <= r2.end && r1.end >= r2.start);
     }
 
     function hasXoaBopProcedure(rowIdx) {
